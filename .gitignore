@@ -20,3 +20,10 @@ _cgo_export.*
 _testmain.go
 
 *.exe
+
+# 示例运行产生的日志、测试与 profile 产物
+log/
+*.test
+*.out
+*.prof
+testdata/fuzz/

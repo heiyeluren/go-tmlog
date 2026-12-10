@@ -1,0 +1,19 @@
+# 60 秒长稳：64 协程，16MB 切割，保留 5 份，gzip 压缩，最终读回校验
+  [    5s] qps=5321114    heap=  54.6MB sys=  71.0MB goroutines=68 fds=7 files=20
+  [   10s] qps=5422080    heap=  51.2MB sys=  71.3MB goroutines=68 fds=7 files=22
+  [   15s] qps=5302682    heap=  52.2MB sys=  79.4MB goroutines=68 fds=7 files=18
+  [   20s] qps=5348966    heap=  53.8MB sys=  83.5MB goroutines=68 fds=7 files=13
+  [   25s] qps=5300634    heap=  54.6MB sys=  83.5MB goroutines=68 fds=7 files=24
+  [   30s] qps=5419622    heap=  56.3MB sys=  83.5MB goroutines=68 fds=7 files=25
+  [   35s] qps=5271347    heap=  56.3MB sys=  83.5MB goroutines=68 fds=7 files=11
+  [   40s] qps=5507072    heap=  58.7MB sys=  83.5MB goroutines=68 fds=7 files=14
+  [   45s] qps=5277491    heap=  58.7MB sys=  83.5MB goroutines=68 fds=7 files=22
+  [   50s] qps=5424742    heap=  62.1MB sys=  83.5MB goroutines=68 fds=7 files=24
+  [   55s] qps=5428429    heap=  62.8MB sys=  83.5MB goroutines=68 fds=7 files=23
+  [   60s] qps=5236531    heap=  59.3MB sys=  83.5MB goroutines=68 fds=7 files=12
+lib=tmlog    g=64   enc=json caller=false rotate=16MB overflow=block
+  calls=321337678  QPS=5355600  disk=15.8MB (0 MB/s, 6 files)  drain=477ms
+  latency p50=1.209µs p90=2.125µs p99=3.083µs p999=3.062541ms max=49.486791ms
+  gc=31 pauseTotal=7.277ms allocs/call=0.000  goroutines 3->2  fds 5->4
+  tmlog stats: lines=321337678 dropped=0 flushes=310195 rotations=3638 writeErrors=0
+  verify: PASS files=6 lines=518046 want=321337678 brokenLines=0 orderErrors=0
