@@ -1,0 +1,13 @@
+BenchmarkFile_Tmlog-14          	 6961220	       213.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFile_Tmlog-14          	11856554	       175.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFile_Tmlog-14          	 6787090	       184.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFile_Zap-14            	  238510	      4544 ns/op	     320 B/op	       1 allocs/op
+BenchmarkFile_Zap-14            	  267961	      4860 ns/op	     320 B/op	       1 allocs/op
+BenchmarkFile_Zap-14            	  262167	      4856 ns/op	     320 B/op	       1 allocs/op
+BenchmarkFile_ZapBuffered-14    	 2595375	       493.6 ns/op	     321 B/op	       1 allocs/op
+BenchmarkFile_ZapBuffered-14    	 2798229	       440.0 ns/op	     321 B/op	       1 allocs/op
+BenchmarkFile_ZapBuffered-14    	 2361526	       436.5 ns/op	     321 B/op	       1 allocs/op
+BenchmarkFile_Zerolog-14        	  271228	      4393 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFile_Zerolog-14        	  290323	      4431 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFile_Zerolog-14        	  292924	      4528 ns/op	       0 B/op	       0 allocs/op
+ok  	github.com/heiyeluren/go-tmlog/benchmarks	19.719s

@@ -1,0 +1,57 @@
+lib=tmlog    g=1    enc=json caller=false rotate=64MB overflow=block
+  calls=15388892  QPS=5129230  disk=2763.2MB (921 MB/s, 44 files)  drain=2ms
+  latency p50=167ns p90=209ns p99=500ns p999=1.166µs max=66.125µs
+  gc=0 pauseTotal=0s allocs/call=0.000  goroutines 2->1  fds 5->4
+  tmlog stats: lines=15388892 dropped=0 flushes=19863 rotations=43 writeErrors=0
+  verify: PASS files=44 lines=15388892 want=15388892 brokenLines=0 orderErrors=0
+lib=tmlog    g=8    enc=json caller=false rotate=64MB overflow=block
+  calls=23828327  QPS=7942692  disk=4263.7MB (1421 MB/s, 67 files)  drain=0s
+  latency p50=875ns p90=1.209µs p99=1.5µs p999=3.292µs max=736.167µs
+  gc=3 pauseTotal=281µs allocs/call=0.000  goroutines 2->1  fds 5->4
+  tmlog stats: lines=23828327 dropped=0 flushes=27646 rotations=66 writeErrors=0
+  verify: PASS files=67 lines=23828327 want=23828327 brokenLines=0 orderErrors=0
+lib=tmlog    g=64   enc=json caller=false rotate=64MB overflow=block
+  calls=17726327  QPS=5907729  disk=3168.7MB (1056 MB/s, 50 files)  drain=0s
+  latency p50=1.542µs p90=2.417µs p99=3.334µs p999=2.640459ms max=61.935292ms
+  gc=3 pauseTotal=447µs allocs/call=0.000  goroutines 2->1  fds 5->4
+  tmlog stats: lines=17726327 dropped=0 flushes=14271 rotations=49 writeErrors=0
+  verify: PASS files=50 lines=17726327 want=17726327 brokenLines=0 orderErrors=0
+lib=tmlog    g=256  enc=json caller=false rotate=64MB overflow=block
+  calls=17643969  QPS=5880425  disk=3153.4MB (1051 MB/s, 50 files)  drain=0s
+  latency p50=1.333µs p90=2.333µs p99=3.208µs p999=13.385459ms max=63.6225ms
+  gc=2 pauseTotal=371µs allocs/call=0.000  goroutines 2->1  fds 5->4
+  tmlog stats: lines=17643969 dropped=0 flushes=13844 rotations=49 writeErrors=0
+  verify: PASS files=50 lines=17643969 want=17643969 brokenLines=0 orderErrors=0
+lib=tmlog    g=64   enc=json caller=false rotate=0MB overflow=drop
+  calls=18150012  QPS=6049634  disk=3244.6MB (1081 MB/s, 1 files)  drain=0s
+  latency p50=1.667µs p90=2.5µs p99=4.333µs p999=2.641875ms max=19.859125ms
+  gc=3 pauseTotal=355µs allocs/call=0.000  goroutines 2->1  fds 5->4
+  tmlog stats: lines=18149949 dropped=63 flushes=14561 rotations=0 writeErrors=0
+  verify: PASS files=1 lines=18149949 want=18150012 brokenLines=0 orderErrors=0
+lib=tmlog    g=256  enc=json caller=false rotate=0MB overflow=drop
+  calls=17655078  QPS=5884380  disk=3152.4MB (1051 MB/s, 1 files)  drain=0s
+  latency p50=1.333µs p90=2.25µs p99=7.458µs p999=13.198958ms max=70.774875ms
+  gc=2 pauseTotal=356µs allocs/call=0.000  goroutines 2->1  fds 5->4
+  tmlog stats: lines=17637859 dropped=17219 flushes=13831 rotations=0 writeErrors=0
+  verify: PASS files=1 lines=17637859 want=17655078 brokenLines=0 orderErrors=0
+lib=tmlog    g=64   enc=text caller=true  rotate=64MB overflow=block
+  calls=18092465  QPS=6029942  disk=3130.8MB (1043 MB/s, 50 files)  drain=0s
+  latency p50=1.458µs p90=2.292µs p99=3.167µs p999=2.842208ms max=39.304042ms
+  gc=3 pauseTotal=526µs allocs/call=0.000  goroutines 2->1  fds 5->4
+  tmlog stats: lines=18092465 dropped=0 flushes=14224 rotations=49 writeErrors=0
+  verify: PASS files=50 lines=18092465 want=18092465 brokenLines=0 orderErrors=0
+lib=zapbuf   g=64   enc=json caller=false rotate=0MB overflow=block
+  calls=7984386  QPS=2661293  disk=1027.6MB (343 MB/s, 1 files)  drain=11ms
+  latency p50=708ns p90=10.625µs p99=607.292µs p999=1.440917ms max=20.573ms
+  gc=84 pauseTotal=23.176ms allocs/call=1.001  goroutines 1->1  fds 4->4
+  verify: PASS files=1 lines=7984386 want=7984386 brokenLines=0 orderErrors=0
+lib=zap      g=64   enc=json caller=false rotate=0MB overflow=block
+  calls=671707  QPS=223882  disk=85.7MB (29 MB/s, 1 files)  drain=0s
+  latency p50=4.417µs p90=1.019416ms p99=1.955ms p999=2.897125ms max=4.145042ms
+  gc=10 pauseTotal=799µs allocs/call=1.003  goroutines 1->1  fds 4->4
+  verify: PASS files=1 lines=671707 want=671707 brokenLines=0 orderErrors=0
+lib=zerolog  g=64   enc=json caller=false rotate=0MB overflow=block
+  calls=728452  QPS=242786  disk=93.0MB (31 MB/s, 1 files)  drain=0s
+  latency p50=3.458µs p90=7.792µs p99=7.180333ms p999=16.5105ms max=40.717041ms
+  gc=2 pauseTotal=329µs allocs/call=0.001  goroutines 1->1  fds 4->4
+  verify: PASS files=1 lines=728452 want=728452 brokenLines=0 orderErrors=0

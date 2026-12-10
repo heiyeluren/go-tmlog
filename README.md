@@ -1,3 +1,4 @@
+中文 | [English](README.en.md)
 
 【目录】
 
@@ -12,101 +13,63 @@
 
 
 ### go-tmlog是什么
-tmlog是一个使用Go语言开发，基于Channel高性能异步日志库，能够并发每秒单机写入10000+日志到磁盘不卡顿，使用简单，能够支持各种日志类型，并且支持日志轮转功能等等。是一个可靠小巧的日志库。
+tmlog 是一个使用 Go 语言开发的轻量、高性能、零第三方依赖的异步日志库。当前版本 **v1.1.0**（module 路径不变，对 v1.0.0 源码兼容）。
+
+- **高性能**：级别前置、sync.Pool + append 编码、无锁预留式异步缓冲，常用调用零分配；14 核写文件持续 500 万–790 万条/秒（受磁盘上限约束）
+- **刷盘模式**：按时间（默认 1000ms）/ 按容量（推荐 100KB）/ 实时，详见 [docs/usage.md](docs/usage.md#二刷盘模式重点)
+- **可靠**：缓冲满不卡死、错误不静默、Fatal 同步落盘、`FlushOnPanic`、信号刷盘、**崩溃安全缓冲（kill -9 后重启补写）**、写失败重试与兜底输出
+- **日志切割**：天/小时/10 分钟 + 按大小、suffix / rename 模式、保留份数/天数、gzip（级别与并行可配）、符号链接、外部删除自动重开
+- **结构化**：强类型字段、`With` 预编码、text（v1 格式）/ logfmt / json，防日志注入
+- **运维**：模块级别、运行时调级别、Prometheus 指标、采样限流、敏感信息脱敏
+- **生态**：链路追踪（W3C / B3 / Jaeger / X-Ray / Datadog / SkyWalking / X-Request-ID）、`log/slog`、网络输出、`tmlogtest` 测试工具
 
 <br />
 
 ### Go版本要求
-Golang implement logging library (the require golang >= 1.0)
+Go >= 1.22
 
 <br />
 
 ### go-tmlog 使用
 
+v1 写法照常可用：
+
 ```go
-package main
-
-import (
-    tmlog "github.com/heiyeluren/go-tmlog"
-    "runtime"
-    "time"
-)
-
-/**
- * 单独协程函数测试打印日志
- *
- */
-func LogTest() {
-    logHandle3 := tmlog.NewLogger("987654321")
-
-    logHandle3.Notice("[logger=logHandle3 msg='The notice message is test']")
-    logHandle3.Warning("[logger=logHandle3 msg='The warning message is test']")
+conf := map[string]string{
+    "log_notice_file_path":  "log/heiyeluren.log",
+    "log_debug_file_path":   "log/heiyeluren.log",
+    "log_trace_file_path":   "log/heiyeluren.log",
+    "log_fatal_file_path":   "log/heiyeluren.log.wf",
+    "log_warning_file_path": "log/heiyeluren.log.wf",
+    "log_cron_time":         "day",
+    "log_level":             "31",
+    "log_flush_mode":        "size",   // 可选：按容量刷盘
+    "log_flush_size":        "100KB",
 }
-
-
-/**
- * 测试服务进程的main函数
- */
-func main() {
-
-    /**
-     * 以下为tmlog后端协程工作代码
-     *
-     * 说明: tmlog主工作协程必须在main协程里面启动工作, 否则无法完成后台日志打印的工作
-     */
-
-    // 传递给日志类的配置项 (配置项的含义参考 tmlog.go 代码里面的注释说明)
-    // 说明: 这些配置实际可以放置到配置文件里，不过我们这里只是演示，直接就生成map了
-    logConf := map[string]string{
-        "log_notice_file_path":  "log/heiyeluren.log",
-        "log_debug_file_path":   "log/heiyeluren.log",
-        "log_trace_file_path":   "log/heiyeluren.log",
-        "log_fatal_file_path":   "log/heiyeluren.log.wf",
-        "log_warning_file_path": "log/heiyeluren.log.wf",
-        "log_cron_time":         "day",
-        "log_chan_buff_size":    "16",
-        "log_flush_timer":       "1000",
-        "log_debug_open":        "1",
-        "log_level":             "31",
-    }
-    // 启动 tmlog 工作协程, 可以理解为tmlog的服务器端
-    tmlog.Log_Run(logConf)
-
-    /**
-     * 以下为tmlog前端实际打印日志工作代码
-     *
-     * 说明: 这些代码可以在单独的任何非 tmlog 协程之外工作, 包括main协程, 或者是某些业务处理协程
-     */
-
-    //在main主协程里打印日志, 可以理解为tmlog的客户端往服务器端输入日志
-
-    //打印日志1: 由tmlog生成logid, 生成log操作句柄, 打印notice和warning两条日志
-    logHandle1 := tmlog.NewLogger("")
-    logHandle1.Notice("[logger=logHandle1 msg='The notice message is test']")
-    logHandle1.Warning("[logger=logHandle1 msg='The warning message is test']")
-
-    //打印日志2: 调用方指定logid, 生成另外log操作句柄, 打印notice和warning两条日志
-    //注意: 这里只是演示，为了追查问题方便, 一般情况不建议一个请求使用多个logid
-    logHandle2 := tmlog.NewLogger("123456789")
-    logHandle2.Notice("[logger=logHandle2 msg='The notice message is test']")
-    logHandle2.Warning("[logger=logHandle2 msg='The warning message is test']")
-
-    //打印日志3: 在一个单独协程里打印日志
-    go LogTest()
-
-    // hold 住 main协程不退出
-    // 说明: 如果想一直运行程序, 可以把下面这行开启
-    //select {}
-
-    //sleep
-    time.Sleep(time.Second * 5)
-
-    //run done
-    println("Log test programe run done.")
+if err := tmlog.Log_Start(conf); err != nil {
+    panic(err)
 }
+defer tmlog.Log_Close()
+defer tmlog.FlushOnPanic()
 
-
+l := tmlog.NewLogger("")
+l.Notice("[clientip=10.5.0.108 errno=0]")
+l.Warningw("slow request", tmlog.Duration("cost", cost), tmlog.String("uri", uri))
 ```
+
+### 文档
+
+| 文档 | 内容 |
+|---|---|
+| [docs/usage.md](docs/usage.md) | 使用说明、刷盘模式与建议值、配置项、行为变化 |
+| [docs/design.md](docs/design.md) | 设计原理、关键取舍 |
+| [docs/performance.md](docs/performance.md) | 性能数据与对比 |
+| [docs/migration.md](docs/migration.md) | 从 v1.0 / zap / logrus 迁移 |
+| [docs/trace-compat.md](docs/trace-compat.md) | 链路追踪兼容 |
+| [CHANGELOG.md](CHANGELOG.md) | 更新日志 |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | 构建、测试、基准与提交要求 |
+| [README.en.md](README.en.md) | English README |
+| [example/tmlog/main.go](example/tmlog/main.go) | 完整示例 |
 
 <br />
 

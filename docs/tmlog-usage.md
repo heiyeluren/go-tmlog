@@ -1,3 +1,5 @@
+> ⚠️ 本文档描述的是 v1.0。v1.1 的行为变化、新配置项与新 API 见 [usage.md](usage.md)。
+
 # [ Golang日志库: go-tmlog 使用说明文件 ]
 
 <br />
